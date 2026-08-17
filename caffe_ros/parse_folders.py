@@ -9,7 +9,6 @@
 import argparse
 import os
 import sys
-import numpy as np
 import random
 
 def main(root_dir, path_to_output_files, labels, percent_train):
@@ -35,7 +34,9 @@ def main(root_dir, path_to_output_files, labels, percent_train):
         # randomly split the data
         random.shuffle(files)
         num_in_train = int((percent_train/float(100))*len(files))
-        train, validate = np.split(files, [num_in_train])
+        num_in_train = max(0, min(num_in_train, len(files)))
+        train = files[:num_in_train]
+        validate = files[num_in_train:]
             
         for file in train:
             base_path, subdir = os.path.split(os.path.dirname(file))
